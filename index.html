@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e0e12">
+  <title>Vidora</title>
+  <!-- Apply the saved theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('vidora:theme') || '"dark"');
+        var light = p === 'light' || (p === 'system' && matchMedia('(prefers-color-scheme: light)').matches);
+        document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
+      } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top bar -->
+  <header class="topbar" id="topbar">
+    <div class="tb-left">
+      <button class="icon-btn" id="menuBtn" data-icon="menu" aria-label="Toggle menu"></button>
+      <a class="logo" href="#/" aria-label="Vidora home">
+        <span class="logo-mark" data-icon="play-f"></span>
+        <span class="logo-word">Vidora</span>
+      </a>
+    </div>
+
+    <form class="search" id="searchForm" role="search" autocomplete="off">
+      <button type="button" class="icon-btn search-back" id="searchBack" data-icon="back" aria-label="Close search"></button>
+      <div class="search-field">
+        <input id="searchInput" type="text" placeholder="Search videos and channels" aria-label="Search" aria-autocomplete="list" aria-controls="suggest" enterkeyhint="search">
+        <button type="button" class="clear" id="clearBtn" data-icon="close" aria-label="Clear search" hidden></button>
+      </div>
+      <button type="submit" class="search-btn" data-icon="search" aria-label="Search"></button>
+      <ul class="suggest" id="suggest" role="listbox" hidden></ul>
+    </form>
+
+    <div class="tb-right">
+      <button class="icon-btn only-mobile" id="searchToggle" data-icon="search" aria-label="Open search"></button>
+      <button class="btn-pill" id="uploadBtn" aria-label="Upload video"><span data-icon="create"></span><span class="lbl">Upload</span></button>
+      <button class="icon-btn hide-xs" id="themeBtn" aria-label="Toggle theme"></button>
+      <button class="icon-btn hide-xs" id="bellBtn" data-icon="bell" aria-label="Notifications" aria-haspopup="true"></button>
+      <div id="accountSlot"></div>
+    </div>
+  </header>
+
+  <!-- Sidebar (desktop rail / mobile drawer) -->
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="side-head">
+      <button class="icon-btn" id="drawerClose" data-icon="menu" aria-label="Close menu"></button>
+      <a class="logo" href="#/" aria-label="Vidora home">
+        <span class="logo-mark" data-icon="play-f"></span>
+        <span class="logo-word">Vidora</span>
+      </a>
+    </div>
+    <nav id="sideNav"></nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <!-- Content -->
+  <main id="main">
+    <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
+    <div class="view" id="view"></div>
+  </main>
+
+  <!-- Mobile bottom navigation -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Primary"></nav>
+
+  <div class="popover" id="popover" hidden></div>
+  <div id="modalRoot"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
